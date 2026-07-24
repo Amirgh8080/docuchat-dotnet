@@ -48,7 +48,7 @@ public sealed class QdrantChunkVectorStore : IChunkVectorStore
     private static QdrantChunkRecord ToRecord(Chunk chunk) => new()
     {
         Id = chunk.Id,
-        DocumentId = chunk.DocumentId,
+        DocumentId = chunk.DocumentId.ToString(),
         Page = chunk.Page,
         Text = chunk.Text,
         Embedding = chunk.Embedding,

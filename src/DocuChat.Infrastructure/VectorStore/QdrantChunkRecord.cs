@@ -20,8 +20,10 @@ public sealed class QdrantChunkRecord
     [VectorStoreKey]
     public Guid Id { get; set; }
 
+    // Guid isn't a supported VectorStoreData type in CommunityToolkit.VectorData.Qdrant 1.0.0
+    // (only the [VectorStoreKey] Id may be a Guid) - stored as string, parsed back on read.
     [VectorStoreData]
-    public Guid DocumentId { get; set; }
+    public string DocumentId { get; set; } = string.Empty;
 
     [VectorStoreData]
     public int? Page { get; set; }
